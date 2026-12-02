@@ -39,3 +39,31 @@ print(antiguedad_mayor_5_salario_mayor_5000)
 no_Guatemala_menores_30 = empleados[(empleados["ciudad"] != "Guatemala") & (empleados["edad"] < 30)]
 print("------Ejercicio 7------")
 print(no_Guatemala_menores_30)
+
+empleados_TI_mayor_5000 = empleados[(empleados["departamento"] == "TI") & (empleados["salario"] > 5000)]
+print("------Ejercicio 8------")
+print(empleados_TI_mayor_5000)
+
+empleados_ventas_rrhh = empleados[(empleados["departamento"] == "Ventas") | (empleados["departamento"] == "RRHH")]
+print("------Ejercicio 9------")
+print(empleados_ventas_rrhh)
+
+empleados_xela_antiguedad_menor_5 = empleados[(empleados["ciudad"] == "Xela") & (empleados["antiguedad"] < 5)]
+print("------Ejercicio 10------")
+print(empleados_xela_antiguedad_menor_5)
+
+empleados_entre_30_40 = empleados[empleados["edad"].between(30, 40)]
+print("------Ejercicio 11------")
+print(empleados_entre_30_40)
+
+empleados_ti_finanzas = empleados[empleados["departamento"].isin(["TI", "Finanzas"])] 
+print("------Ejercicio 12------")
+print(empleados_ti_finanzas)
+
+no_empleados_Ventas = empleados[~empleados["departamento"].isin(["Ventas"])]
+print("------Ejercicio 13------")
+print(no_empleados_Ventas)
+
+empleados_no_salario = empleados[empleados["salario"].isna()]
+print("------Ejercicio 14------")
+print(empleados_no_salario)
