@@ -17,3 +17,19 @@ Compruebe: python verificar.py g4
 
 # Escriba TODO su código debajo de esta línea
 
+from pathlib import Path
+
+import pandas as pd
+
+DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
+datos = pd.read_csv(DATOS)
+
+filtro = datos["Año"] >= 1990
+filtro2 = datos["Año"] <= 1999
+noventas = datos[filtro & filtro2]
+print("Decada de los noventas", noventas)
+extremos = datos[(datos["Nacimientos"] > 80000) | (datos["Defunciones"] > 25000)]
+print("\nVectores extremos", extremos)
+setentas = datos["Año"].between(1970, 1979)
+print("\nAños de los setentas", datos[setentas])
+
