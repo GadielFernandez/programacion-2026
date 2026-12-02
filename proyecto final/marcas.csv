@@ -1,0 +1,98 @@
+oficial,fecha,ronda,punto,hora
+Ana Pérez,11/16/2026,1,Portón principal,7:15
+Ana Pérez,11/16/2026,1,Bodega,7:25
+Ana Pérez,11/16/2026,1,Estacionamiento,7:35
+Ana Pérez,11/16/2026,1,Azotea,7:45
+Ana Pérez,11/16/2026,2,Portón principal,11:15
+Ana Pérez,11/16/2026,2,Bodega,11:25
+Ana Pérez,11/16/2026,2,Estacionamiento,11:35
+Ana Pérez,11/16/2026,2,Azotea,11:45
+Luis Gómez,11/16/2026,1,Portón principal,6:55
+Luis Gómez,11/16/2026,1,Bodega,7:05
+Luis Gómez,11/16/2026,1,Estacionamiento,7:15
+Luis Gómez,11/16/2026,1,Azotea,7:25
+Luis Gómez,11/16/2026,2,Portón principal,10:55
+Luis Gómez,11/16/2026,2,Bodega,11:05
+Luis Gómez,11/16/2026,2,Estacionamiento,11:15
+Luis Gómez,11/16/2026,2,Azotea,11:25
+Marta López,11/16/2026,1,Bodega,7:30
+Marta López,11/16/2026,1,Estacionamiento,7:40
+Marta López,11/16/2026,1,Azotea,7:50
+Marta López,11/16/2026,2,Portón principal,11:20
+Marta López,11/16/2026,2,Estacionamiento,11:40
+Marta López,11/16/2026,2,Azotea,11:50
+Ana Pérez,11/17/2026,1,Portón principal,7:06
+Ana Pérez,11/17/2026,1,Bodega,7:16
+Ana Pérez,11/17/2026,1,Estacionamiento,7:26
+Ana Pérez,11/17/2026,1,Azotea,7:36
+Ana Pérez,11/17/2026,2,Bodega,11:16
+Ana Pérez,11/17/2026,2,Estacionamiento,11:26
+Ana Pérez,11/17/2026,2,Azotea,11:36
+Luis Gómez,11/17/2026,1,Portón principal,7:14
+Luis Gómez,11/17/2026,1,Bodega,7:24
+Luis Gómez,11/17/2026,1,Estacionamiento,7:34
+Luis Gómez,11/17/2026,1,Azotea,7:44
+Luis Gómez,11/17/2026,2,Portón principal,11:14
+Luis Gómez,11/17/2026,2,Bodega,11:24
+Luis Gómez,11/17/2026,2,Estacionamiento,11:34
+Luis Gómez,11/17/2026,2,Azotea,11:44
+Marta López,11/17/2026,1,Bodega,7:13
+Marta López,11/17/2026,1,Estacionamiento,7:23
+Marta López,11/17/2026,1,Azotea,7:33
+Marta López,11/17/2026,2,Portón principal,11:03
+Ana Pérez,11/18/2026,1,Portón principal,7:00
+Ana Pérez,11/18/2026,1,Bodega,7:10
+Ana Pérez,11/18/2026,1,Estacionamiento,7:20
+Ana Pérez,11/18/2026,2,Portón principal,11:00
+Ana Pérez,11/18/2026,2,Bodega,11:10
+Ana Pérez,11/18/2026,2,Estacionamiento,11:20
+Ana Pérez,11/18/2026,2,Azotea,11:30
+Luis Gómez,11/18/2026,1,Portón principal,7:19
+Luis Gómez,11/18/2026,1,Bodega,7:29
+Luis Gómez,11/18/2026,1,Estacionamiento,7:39
+Luis Gómez,11/18/2026,1,Azotea,7:49
+Luis Gómez,11/18/2026,2,Portón principal,11:19
+Luis Gómez,11/18/2026,2,Azotea,11:49
+Marta López,11/18/2026,1,Portón principal,7:15
+Marta López,11/18/2026,1,Estacionamiento,7:35
+Marta López,11/18/2026,1,Azotea,7:45
+Marta López,11/18/2026,2,Portón principal,11:15
+Marta López,11/18/2026,2,Bodega,11:25
+Marta López,11/18/2026,2,Estacionamiento,11:35
+Marta López,11/18/2026,2,Azotea,11:45
+Ana Pérez,11/19/2026,1,Portón principal,7:23
+Ana Pérez,11/19/2026,1,Bodega,7:33
+Ana Pérez,11/19/2026,1,Azotea,7:53
+Ana Pérez,11/19/2026,2,Portón principal,11:23
+Ana Pérez,11/19/2026,2,Bodega,11:33
+Ana Pérez,11/19/2026,2,Estacionamiento,11:43
+Ana Pérez,11/19/2026,2,Azotea,11:53
+Luis Gómez,11/19/2026,1,Portón principal,7:20
+Luis Gómez,11/19/2026,1,Bodega,7:30
+Luis Gómez,11/19/2026,1,Estacionamiento,7:40
+Luis Gómez,11/19/2026,1,Azotea,7:50
+Luis Gómez,11/19/2026,2,Portón principal,11:20
+Luis Gómez,11/19/2026,2,Bodega,11:30
+Luis Gómez,11/19/2026,2,Azotea,11:50
+Marta López,11/19/2026,1,Estacionamiento,7:18
+Marta López,11/19/2026,1,Azotea,7:28
+Marta López,11/19/2026,2,Portón principal,10:58
+Marta López,11/19/2026,2,Bodega,11:08
+Ana Pérez,11/20/2026,1,Portón principal,7:11
+Ana Pérez,11/20/2026,1,Bodega,7:21
+Ana Pérez,11/20/2026,1,Estacionamiento,7:31
+Ana Pérez,11/20/2026,1,Azotea,7:41
+Ana Pérez,11/20/2026,2,Portón principal,11:11
+Ana Pérez,11/20/2026,2,Bodega,11:21
+Ana Pérez,11/20/2026,2,Estacionamiento,11:31
+Ana Pérez,11/20/2026,2,Azotea,11:41
+Luis Gómez,11/20/2026,1,Bodega,7:35
+Luis Gómez,11/20/2026,1,Estacionamiento,7:45
+Luis Gómez,11/20/2026,1,Azotea,7:55
+Luis Gómez,11/20/2026,2,Portón principal,11:25
+Luis Gómez,11/20/2026,2,Azotea,11:55
+Marta López,11/20/2026,1,Bodega,7:12
+Marta López,11/20/2026,1,Estacionamiento,7:22
+Marta López,11/20/2026,1,Azotea,7:32
+Marta López,11/20/2026,2,Estacionamiento,11:22
+Marta López,11/20/2026,2,Azotea,11:32
