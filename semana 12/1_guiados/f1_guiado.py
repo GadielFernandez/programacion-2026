@@ -22,6 +22,7 @@ from pathlib import Path
 
 import pandas as pd
 
+
 DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
 datos = pd.read_csv(DATOS)
 print("\nprimeras 5 filas:")
