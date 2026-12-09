@@ -34,3 +34,31 @@ Compruebe: python verificar.py app
 """
 
 # Escriba TODO su código debajo de esta línea
+from datos import preparar_datos
+
+from analisis import filtrar_periodo, resumen
+
+
+# Realizar un menú
+df = preparar_datos()
+if df is None:
+    input("No se pudo cargar la tabla de datos. Saliendo del programa.")
+else:
+    print("Bienvenido al programa de análisis de nacimientos y defunciones.")
+    while True:
+        print("\nMenú de opciones:")
+        print("1. Resumen general")
+        print("2. Ver un periodo")
+        print("3. Años con saldo menor que un límite")
+        print("4. Año récord de nacimientos y de defunciones")
+        print("5. Mi pregunta")
+        print("6. Gráfico de tendencia")
+        print("7. Gráfico de un periodo")
+        print("8. Barras del saldo de un periodo")
+        print("0. Salir")
+
+        opcion = input("Seleccione una opción (0-8): ")
+
+        if opcion == "0":
+            print("Saliendo del programa.")
+            break

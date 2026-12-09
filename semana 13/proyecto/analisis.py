@@ -43,3 +43,56 @@ Compruebe: python verificar.py analisis
 """
 
 # Escriba TODO su código debajo de esta línea
+def filtrar_periodo(df, inicio, fin):
+     filtro = (df["Año"] >= inicio) & (df["Año"] <= fin)
+     return df[filtro]   
+
+def resumen(df):
+     return {
+          "anios" : len(df),
+          "total_nacimientos" : int(df["Nacimientos"].sum()),
+          "total_defunciones" : int(df["Defunciones"].sum()),
+          "promedio_nacimientos" : float(df["Nacimientos"].mean())
+     }
+     
+def anio_mayor(df, columna):
+     max_fila = df.loc[df[columna].idxmax()]
+     return (int(max_fila["Año"]), int(max_fila[columna]))
+
+def anios_saldo_menor(df, limite):
+     filtro = df["Saldo"] < limite
+     return df.loc[filtro, ["Año", "Saldo"]] 
+
+# ¿Cuál es el saldo acumulado durante todos los años?
+def mi_pregunta(df):
+     """
+     Devuelve el saldo acumulado durante todos los años.
+     """
+     saldo_acumulado = df["Saldo"].sum()
+     return saldo_acumulado
+     
+     
+     
+if __name__ == "__main__": # Importar la función preparar_datos() de datos.py y usarla para obtener la tabla
+     from datos import preparar_datos
+     
+     tabla = preparar_datos() #Invoco a la función preparar_datos() de datos.py
+     print(filtrar_periodo(tabla, 1950, 1955)) #Muestro el resultado de filtrar_periodo
+     print(filtrar_periodo(tabla, 2000, 2010)) #Muestro el resultado de filtrar_periodo
+     print(resumen(tabla)) #Muestro el resultado de resumen
+     #print(tabla.tail())
+     print(anio_mayor(tabla, "Nacimientos")) #Muestro el resultado de anio_mayor
+     
+     print("\nAño con más defunciones:")
+     print(anio_mayor(tabla, "Defunciones")) #Muestro el resultado de anio_mayor
+     
+     print("\nAños con saldo menor que 100:")
+     print(anios_saldo_menor(tabla, 100)) #Muestro el resultado de anios_saldo_menor
+     
+     print("\nMi pregunta:")
+     print("Saldo acumulado durante todos los años:", mi_pregunta(tabla)) #Muestro el resultado de mi_pregunta
+     
+     
+     
+     
+     
