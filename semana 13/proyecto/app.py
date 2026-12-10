@@ -39,26 +39,45 @@ from datos import preparar_datos
 from analisis import filtrar_periodo, resumen
 
 
-# Realizar un menú
 df = preparar_datos()
 if df is None:
-    input("No se pudo cargar la tabla de datos. Saliendo del programa.")
+   input("Cerrando el sistema porque no se pudo cargar los datos. Presione Enter para salir...")
 else:
-    print("Bienvenido al programa de análisis de nacimientos y defunciones.")
-    while True:
-        print("\nMenú de opciones:")
-        print("1. Resumen general")
-        print("2. Ver un periodo")
-        print("3. Años con saldo menor que un límite")
-        print("4. Año récord de nacimientos y de defunciones")
-        print("5. Mi pregunta")
-        print("6. Gráfico de tendencia")
-        print("7. Gráfico de un periodo")
-        print("8. Barras del saldo de un periodo")
-        print("0. Salir")
-
-        opcion = input("Seleccione una opción (0-8): ")
-
-        if opcion == "0":
-            print("Saliendo del programa.")
-            break
+   print("Bienvenido al sistema de análisis de nacimientos y defunciones.")
+   while True:
+      print("\nMenú:")
+      print("1. Resumen general")
+      print("2. Ver un periodo")
+      print("3. Años con saldo menor que un límite")
+      print("4. Año récord de nacimientos y de defunciones")
+      print("5. Mi pregunta")
+      print("6. Gráfico de tendencia")
+      print("7. Gráfico de un periodo")
+      print("8. Barras del saldo de un periodo")
+      print("0. Salir")
+      
+      opcion = input("Seleccione una opción: ").strip()
+      if opcion == "1":
+         reporte = resumen(df)
+         print("Resumen general:")
+         print(f"Cantidad de registros: {reporte['anios']}")
+         print(f"Total de nacimientos: {reporte['total_nacimientos']}")
+      elif opcion == "2":
+         inicio = int(input("Ingrese el año inicial: "))
+         fin = int(input("Ingrese el año final: "))
+         periodo = filtrar_periodo(df, inicio, fin)
+         print(periodo)
+      elif opcion == "3":
+         pass
+         
+      elif opcion == "4":
+         pass
+         
+      elif opcion == "5":
+         pass
+         
+      elif opcion == "0":
+         break
+         input("Saliendo del sistema. Presione Enter para cerrar...")
+      else:
+         print("Opción no válida. Por favor, intente de nuevo.")

@@ -57,7 +57,7 @@ def agregar_saldo(datos):
      return nuevo_df
      
 def preparar_datos():
-     """"
+     """
      Carga los datos desde el archivo CSV y agrega la columna 'Saldo'.
      Devuelve la tabla resultante o None si no se pudo cargar el archivo.
      """
@@ -68,8 +68,9 @@ def preparar_datos():
           return agregar_saldo(datos)
 
 if __name__ == "__main__":
-     #print("ARCHIVO A LEER",RUTA)
-     print(preparar_datos().head())
-     print(cargar_datos("archivo_inexistente.csv"))
-     
-     
+    tabla = preparar_datos()
+
+    if tabla is not None:
+        print(tabla.head())
+
+    print(cargar_datos("archivo_inexistente.csv"))

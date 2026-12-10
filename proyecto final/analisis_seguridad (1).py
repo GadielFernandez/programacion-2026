@@ -214,3 +214,77 @@ def filtrar_por_incidentes_graves(incidentes):
             graves.append(incidente)
     return graves
         
+
+# ====================================== 
+# ITERACIÓN 3: PROCESAMIENTO Y MÉTRICAS
+# ======================================
+
+def analizar_asistencia(asistencia):
+    """Calcula por oficial: turnos, horas trabajadas y tardanzas."""
+    resumen = {}
+    for registro in asistencia:
+        nombre = registro["oficial"]
+        if nombre not in resumen:
+            resumen[nombre] = {"turnos": 0, "minutos": 0, "tardanzas": 0}
+
+        entrada = hora_a_minutos(registro["entrada"])
+        salida = hora_a_minutos(registro["salida"])
+
+        resumen[nombre]["turnos"] += 1
+        resumen[nombre]["minutos"] += salida - entrada
+
+        limite = hora_a_minutos(HORA_ENTRADA_OFICIAL) + TOLERANCIA_MINUTOS
+        if entrada > limite:
+            resumen[nombre]["tardanzas"] += 1
+            
+        return resumen
+    
+def clasificar_cumplimiento(porcentaje):
+    """convierte un porcentaje en una categoría(condicionales)"""
+    if porcentaje >= 90:
+        return "Excelente"
+    elif porcentaje >= 75:
+        return "Aceptable"
+    else:
+        return "Requiere atención"    
+    
+def analizar_rondas(asistencia, marcas):
+    """
+    Compara las marcas esperadas contra las realizadas.
+    Devuelve (cumplimiento por oficial, puntos omitidos por punto).
+    """
+    # Conjunto de marcas realizadas, para buscar rápido si existe una
+    realizadas = set()
+    for marca in marcas:
+        realizadas.add((marca["oficial"], marca["fecha"], marca["ronda"], marca["punto"]))
+
+    cumplimiento = {}
+    omitidos = {}
+    for punto in PUNTOS:
+        omitidos[punto] = 0
+
+    for turno in asistencia:
+        nombre = turno["oficial"]
+        if nombre not in cumplimiento:
+            cumplimiento[nombre] = {"esperadas": 0, "realizadas": 0}
+
+        for ronda in range(1, RONDAS_POR_TURNO + 1):
+            for punto in PUNTOS:
+                cumplimiento[nombre]["esperadas"] += 1
+                if (nombre, turno["fecha"], ronda, punto) in realizadas:
+                    cumplimiento[nombre]["realizadas"] += 1
+                else:
+                    omitidos[punto] += 1
+                    
+
+                    
+
+     # Agregar porcentaje y categoría a cada oficial
+    for nombre in cumplimiento:
+        datos = cumplimiento[nombre]
+        datos["porcentaje"] = datos["realizadas"] / datos["esperadas"] * 100
+        datos["categoria"] = clasificar_cumplimiento(datos["porcentaje"])
+
+    return cumplimiento, omitidos          
+        
+        
