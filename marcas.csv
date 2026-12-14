@@ -1,0 +1,98 @@
+oficial,fecha,ronda,punto,hora
+Ana Pérez,2026-11-16,1,Portón principal,07:15
+Ana Pérez,2026-11-16,1,Bodega,07:25
+Ana Pérez,2026-11-16,1,Estacionamiento,07:35
+Ana Pérez,2026-11-16,1,Azotea,07:45
+Ana Pérez,2026-11-16,2,Portón principal,11:15
+Ana Pérez,2026-11-16,2,Bodega,11:25
+Ana Pérez,2026-11-16,2,Estacionamiento,11:35
+Ana Pérez,2026-11-16,2,Azotea,11:45
+Luis Gómez,2026-11-16,1,Portón principal,06:55
+Luis Gómez,2026-11-16,1,Bodega,07:05
+Luis Gómez,2026-11-16,1,Estacionamiento,07:15
+Luis Gómez,2026-11-16,1,Azotea,07:25
+Luis Gómez,2026-11-16,2,Portón principal,10:55
+Luis Gómez,2026-11-16,2,Bodega,11:05
+Luis Gómez,2026-11-16,2,Estacionamiento,11:15
+Luis Gómez,2026-11-16,2,Azotea,11:25
+Marta López,2026-11-16,1,Bodega,07:30
+Marta López,2026-11-16,1,Estacionamiento,07:40
+Marta López,2026-11-16,1,Azotea,07:50
+Marta López,2026-11-16,2,Portón principal,11:20
+Marta López,2026-11-16,2,Estacionamiento,11:40
+Marta López,2026-11-16,2,Azotea,11:50
+Ana Pérez,2026-11-17,1,Portón principal,07:06
+Ana Pérez,2026-11-17,1,Bodega,07:16
+Ana Pérez,2026-11-17,1,Estacionamiento,07:26
+Ana Pérez,2026-11-17,1,Azotea,07:36
+Ana Pérez,2026-11-17,2,Bodega,11:16
+Ana Pérez,2026-11-17,2,Estacionamiento,11:26
+Ana Pérez,2026-11-17,2,Azotea,11:36
+Luis Gómez,2026-11-17,1,Portón principal,07:14
+Luis Gómez,2026-11-17,1,Bodega,07:24
+Luis Gómez,2026-11-17,1,Estacionamiento,07:34
+Luis Gómez,2026-11-17,1,Azotea,07:44
+Luis Gómez,2026-11-17,2,Portón principal,11:14
+Luis Gómez,2026-11-17,2,Bodega,11:24
+Luis Gómez,2026-11-17,2,Estacionamiento,11:34
+Luis Gómez,2026-11-17,2,Azotea,11:44
+Marta López,2026-11-17,1,Bodega,07:13
+Marta López,2026-11-17,1,Estacionamiento,07:23
+Marta López,2026-11-17,1,Azotea,07:33
+Marta López,2026-11-17,2,Portón principal,11:03
+Ana Pérez,2026-11-18,1,Portón principal,07:00
+Ana Pérez,2026-11-18,1,Bodega,07:10
+Ana Pérez,2026-11-18,1,Estacionamiento,07:20
+Ana Pérez,2026-11-18,2,Portón principal,11:00
+Ana Pérez,2026-11-18,2,Bodega,11:10
+Ana Pérez,2026-11-18,2,Estacionamiento,11:20
+Ana Pérez,2026-11-18,2,Azotea,11:30
+Luis Gómez,2026-11-18,1,Portón principal,07:19
+Luis Gómez,2026-11-18,1,Bodega,07:29
+Luis Gómez,2026-11-18,1,Estacionamiento,07:39
+Luis Gómez,2026-11-18,1,Azotea,07:49
+Luis Gómez,2026-11-18,2,Portón principal,11:19
+Luis Gómez,2026-11-18,2,Azotea,11:49
+Marta López,2026-11-18,1,Portón principal,07:15
+Marta López,2026-11-18,1,Estacionamiento,07:35
+Marta López,2026-11-18,1,Azotea,07:45
+Marta López,2026-11-18,2,Portón principal,11:15
+Marta López,2026-11-18,2,Bodega,11:25
+Marta López,2026-11-18,2,Estacionamiento,11:35
+Marta López,2026-11-18,2,Azotea,11:45
+Ana Pérez,2026-11-19,1,Portón principal,07:23
+Ana Pérez,2026-11-19,1,Bodega,07:33
+Ana Pérez,2026-11-19,1,Azotea,07:53
+Ana Pérez,2026-11-19,2,Portón principal,11:23
+Ana Pérez,2026-11-19,2,Bodega,11:33
+Ana Pérez,2026-11-19,2,Estacionamiento,11:43
+Ana Pérez,2026-11-19,2,Azotea,11:53
+Luis Gómez,2026-11-19,1,Portón principal,07:20
+Luis Gómez,2026-11-19,1,Bodega,07:30
+Luis Gómez,2026-11-19,1,Estacionamiento,07:40
+Luis Gómez,2026-11-19,1,Azotea,07:50
+Luis Gómez,2026-11-19,2,Portón principal,11:20
+Luis Gómez,2026-11-19,2,Bodega,11:30
+Luis Gómez,2026-11-19,2,Azotea,11:50
+Marta López,2026-11-19,1,Estacionamiento,07:18
+Marta López,2026-11-19,1,Azotea,07:28
+Marta López,2026-11-19,2,Portón principal,10:58
+Marta López,2026-11-19,2,Bodega,11:08
+Ana Pérez,2026-11-20,1,Portón principal,07:11
+Ana Pérez,2026-11-20,1,Bodega,07:21
+Ana Pérez,2026-11-20,1,Estacionamiento,07:31
+Ana Pérez,2026-11-20,1,Azotea,07:41
+Ana Pérez,2026-11-20,2,Portón principal,11:11
+Ana Pérez,2026-11-20,2,Bodega,11:21
+Ana Pérez,2026-11-20,2,Estacionamiento,11:31
+Ana Pérez,2026-11-20,2,Azotea,11:41
+Luis Gómez,2026-11-20,1,Bodega,07:35
+Luis Gómez,2026-11-20,1,Estacionamiento,07:45
+Luis Gómez,2026-11-20,1,Azotea,07:55
+Luis Gómez,2026-11-20,2,Portón principal,11:25
+Luis Gómez,2026-11-20,2,Azotea,11:55
+Marta López,2026-11-20,1,Bodega,07:12
+Marta López,2026-11-20,1,Estacionamiento,07:22
+Marta López,2026-11-20,1,Azotea,07:32
+Marta López,2026-11-20,2,Estacionamiento,11:22
+Marta López,2026-11-20,2,Azotea,11:32

@@ -1,0 +1,9 @@
+id,oficial,fecha,tipo,gravedad
+1,Ana Pérez,2026-11-16,Persona sospechosa,Media
+2,Luis Gómez,2026-11-16,Falla de equipo,Baja
+3,Marta López,2026-11-17,Acceso no autorizado,Alta
+4,Ana Pérez,2026-11-18,Alarma activada,Media
+5,Marta López,2026-11-18,Persona sospechosa,Baja
+6,Luis Gómez,2026-11-19,Daño a propiedad,Alta
+7,Marta López,2026-11-19,Alarma activada,Media
+8,Marta López,2026-11-20,Acceso no autorizado,Alta
