@@ -285,6 +285,75 @@ def analizar_rondas(asistencia, marcas):
         datos["porcentaje"] = datos["realizadas"] / datos["esperadas"] * 100
         datos["categoria"] = clasificar_cumplimiento(datos["porcentaje"])
 
-    return cumplimiento, omitidos          
+    return cumplimiento, omitidos 
+
+# ====================================
+# ITERACIÓN 4: PRESENTACIÓN
+# ====================================
+
+def titulo(texto):
+    print()
+    print("=" * 60)
+    print(texto.upper())
+    print("=" * 60)  
+    
+     
+    
+def mostrar_resumen(asistencia, marcas, incidentes):
+    titulo("Resumen general de los datos")
+    for nombre, valor in explorar(asistencia, marcas, incidentes).items():
+        print(f"  {nombre:<26} {valor}")
+        
+
+def mostrar_asistencia(asistencia):
+    titulo("asistencia de oficiales")
+    resumen = analizar_asistencia(asistencia)
+    print(f"  {'Oficial':<14}{'Turnos':>7}{'Horas':>9}{'Tardanzas':>12}")
+    print("  " + "-" * 42)
+    for nombre, datos in resumen.items():
+        horas = datos["minutos"] / 60
+        print(f"  {nombre:<14}{datos['turnos']:>7}{horas:>9.1f}{datos['tardanzas']:>12}") 
+    
+
+def mostrar_rondas(asistencia, marcas):
+    titulo("Cumplimiento de rondas (marcas)")
+    cumplimiento, omitidos = analizar_rondas(asistencia, marcas)
+
+    print(f"  {'Oficial':<14}{'Hechas':>8}{'Esperadas':>11}{'%':>8}  Estado")
+    print("  " + "-" * 56)
+    for nombre, datos in cumplimiento.items():
+        print(f"  {nombre:<14}{datos['realizadas']:>8}{datos['esperadas']:>11}"
+              f"{datos['porcentaje']:>7.1f}%  {datos['categoria']}")
+
+    print()
+    print("  Puntos con más marcas omitidas:")
+    for punto, cantidad in omitidos.items():
+        print(f"    - {punto:<20} {cantidad} omitidas")
+
+    peor = clave_de_mayor_valor(omitidos)
+    print(f"\n  >> Punto más descuidado: {peor}")
+    
+
+def mostrar_incidentes(incidentes):
+    titulo("Reporte de incidencias")
+    print(f"  Total de incidentes: {len(incidentes)}")
+
+    print("\n  Por tipo:")
+    por_tipo = contar_por_campo(incidentes, "tipo")
+    for tipo, cantidad in por_tipo.items():
+        print(f"    - {tipo:<22} {cantidad}")
+
+    print("\n  Por gravedad:")
+    por_gravedad = contar_por_campo(incidentes, "gravedad")
+    for nivel in ["Alta", "Media", "Baja"]:
+        cantidad = por_gravedad.get(nivel, 0)
+        print(f"    - {nivel:<22} {cantidad}")
+
+    print("\n  Incidentes de gravedad ALTA:")
+    for incidente in filtrar_incidentes_graves(incidentes):
+        print(f"    #{incidente['id']} {incidente['fecha']} - "
+              f"{incidente['tipo']} ({incidente['oficial']})")
+
+    print(f"\n  >> Tipo más frecuente: {clave_de_mayor_valor(por_tipo)}") 
         
         
