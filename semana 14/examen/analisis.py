@@ -43,3 +43,104 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+
+"""
+Funciones para analizar los datos de generacion electrica.
+"""
+
+import datos
+from fundamentos import a_gwh
+
+
+def filtrar_periodo(datos, inicio, fin):
+    """
+    Devuelve los registros que pertenecen al rango de años indicado.
+    """
+    tabla_filtrada = datos[
+        (datos["Año"] >= inicio) &
+        (datos["Año"] < fin)
+    ]
+
+    return tabla_filtrada.copy()
+
+
+def resumen(datos):
+    """
+    Calcula un resumen general de los datos.
+    """
+    # Si la tabla esta vacia, todos los resultados son cero.
+    if len(datos) == 0:
+        return {
+            "registros": 0,
+            "plantas": 0,
+            "total_gwh": 0.0,
+            "porcentaje_hidrica": 0.0
+        }
+
+    # Cantidad de filas y plantas diferentes.
+    registros = len(datos)
+    plantas = datos["Planta"].nunique()
+
+    # Energia total de todas las plantas.
+    energia_total = datos["Energia_Total"].sum()
+    total_gwh = a_gwh(energia_total)
+
+    # Energia que corresponde solamente a la fuente hidrica.
+    tabla_hidrica = datos[datos["Fuente"] == "Hídrica"]
+    energia_hidrica = tabla_hidrica["Energia_Total"].sum()
+
+    # Se calcula el porcentaje de energia hidrica.
+    if energia_total > 0:
+        porcentaje_hidrica = round(
+            (energia_hidrica / energia_total) * 100, 1
+        )
+    else:
+        porcentaje_hidrica = 0.0
+
+    resultado = {
+        "registros": registros,
+        "plantas": plantas,
+        "total_gwh": total_gwh,
+        "porcentaje_hidrica": porcentaje_hidrica
+    }
+
+    return resultado
+
+
+def planta_record(datos, anio):
+    """
+    Encuentra la planta que mas energia produjo durante un año.
+    """
+    # Se filtran los registros del año solicitado.
+    tabla_anio = datos[datos["Año"] == anio]
+
+    if len(tabla_anio) == 0:
+        return None
+
+    # Se suma la energia de todos los meses por planta.
+    totales = tabla_anio.groupby("Planta")["Energia_Total"].sum()
+
+    # Se obtiene el nombre de la planta con mayor energia.
+    planta_ganadora = totales.idxmax()
+
+    # Se convierte la energia a un numero entero normal.
+    energia_ganadora = int(totales[planta_ganadora])
+
+    return (planta_ganadora, energia_ganadora)
+
+
+if __name__ == "__main__":
+
+    # Se cargan los datos desde datos.py.
+    tabla = datos.preparar_datos()
+
+    if tabla is not None:
+
+        print("Filtrar datos entre 2020 y 2023:")
+        print(filtrar_periodo(tabla, 2020, 2023))
+
+        print("\nResumen general:")
+        print(resumen(tabla))
+
+        print("\nPlanta record del año 2023:")
+        print(planta_record(tabla, 2023))

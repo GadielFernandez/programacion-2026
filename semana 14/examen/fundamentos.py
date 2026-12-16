@@ -43,3 +43,81 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+
+"""
+Funciones basicas para trabajar con energia electrica.
+"""
+
+
+def a_gwh(kwh):
+    """
+    Convierte una cantidad de kWh a GWh.
+    """
+    gwh = kwh / 1000000
+    return round(gwh, 1)
+
+
+def pedir_anio(minimo, maximo):
+    """
+    Pide un año y revisa que este dentro del rango permitido.
+    """
+    while True:
+        try:
+            anio = int(input("Ingrese el año: "))
+
+            if anio >= minimo and anio <= maximo:
+                return anio
+            else:
+                print("El año esta fuera del rango permitido.")
+
+        except ValueError:
+            print("Debe escribir un año valido.")
+
+
+def periodo_dominante(registros):
+    """
+    Cuenta cuantas veces gana cada periodo de energia.
+    En caso de empate se respeta el orden de prioridad.
+    """
+    resultados = {
+        "punta": 0,
+        "valle": 0,
+        "noche": 0
+    }
+
+    for registro in registros:
+        punta = registro["punta"]
+        valle = registro["valle"]
+        noche = registro["noche"]
+
+        # Se revisa primero punta para respetar la prioridad.
+        if punta >= valle and punta >= noche:
+            resultados["punta"] += 1
+
+        elif valle >= punta and valle >= noche:
+            resultados["valle"] += 1
+
+        else:
+            resultados["noche"] += 1
+
+    return resultados
+
+
+if __name__ == "__main__":
+     
+
+    # Prueba de conversion de energia.
+    print("Conversion de kWh a GWh:")
+    print(a_gwh(4562000))
+    print(a_gwh(0))
+    print(a_gwh(30000))
+
+    # Prueba de los periodos dominantes.
+    ejemplos = [
+        {"punta": 2, "valle": 5, "noche": 3},
+        {"punta": 7, "valle": 4, "noche": 2},
+        {"punta": 1, "valle": 3, "noche": 6}
+    ]
+
+    print("Resultado de los periodos:")
+    print(periodo_dominante(ejemplos))

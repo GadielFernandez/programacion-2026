@@ -36,3 +36,112 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+
+
+"""
+Aplicacion principal para consultar los datos de energia electrica.
+"""
+
+import matplotlib.pyplot as plt
+
+from fundamentos import pedir_anio, a_gwh
+from datos import preparar_datos
+from analisis import resumen, planta_record
+from graficos import graficar_por_anio, graficar_por_fuente
+
+
+def mostrar_menu():
+    """
+    Muestra las opciones disponibles para la persona usuaria.
+    """
+    print("\n===== MENU PRINCIPAL =====")
+    print("1. Resumen general")
+    print("2. Planta record de un año")
+    print("3. Crear graficos")
+    print("0. Salir")
+
+
+def main():
+    """
+    Ejecuta el menu principal del programa.
+    """
+    # Se cargan los datos una sola vez.
+    tabla = preparar_datos()
+
+    if tabla is None:
+        print("No se pudieron cargar los datos. El programa terminara.")
+        return
+
+    # Se obtienen el primer y ultimo año disponibles.
+    anio_minimo = int(tabla["Año"].min())
+    anio_maximo = int(tabla["Año"].max())
+
+    opcion = ""
+
+    while opcion != "0":
+
+        mostrar_menu()
+        opcion = input("Seleccione una opcion: ").strip()
+
+        if opcion == "1":
+
+            # Se muestra el resumen general.
+            resultado = resumen(tabla)
+
+            print("\n===== RESUMEN GENERAL =====")
+            print("Registros:", resultado["registros"])
+            print("Plantas:", resultado["plantas"])
+            print("Total GWh:", resultado["total_gwh"])
+            print("Porcentaje hidrica:",
+                  resultado["porcentaje_hidrica"], "%")
+
+        elif opcion == "2":
+
+            # Se pide un año dentro del rango disponible.
+            anio = pedir_anio(anio_minimo, anio_maximo)
+
+            resultado = planta_record(tabla, anio)
+
+            if resultado is not None:
+                nombre_planta = resultado[0]
+                energia_kwh = resultado[1]
+
+                energia_gwh = a_gwh(energia_kwh)
+
+                print("\n===== PLANTA RECORD =====")
+                print("Año:", anio)
+                print("Planta:", nombre_planta)
+                print("Energia:", energia_gwh, "GWh")
+
+            else:
+                print("No hay datos para ese año.")
+
+        elif opcion == "3":
+
+            # Se crean los dos graficos y se guardan.
+            eje_anios = graficar_por_anio(
+                tabla, "grafico_anios.png"
+            )
+
+            eje_fuentes = graficar_por_fuente(
+                tabla, "grafico_fuentes.png"
+            )
+
+            # Se cierran las figuras para no abrir ventanas.
+            plt.close(eje_anios.figure)
+            plt.close(eje_fuentes.figure)
+
+            print("Los graficos se guardaron correctamente.")
+            print("Archivos: grafico_anios.png y grafico_fuentes.png")
+
+        elif opcion == "0":
+
+            print("Gracias por utilizar el programa.")
+
+        else:
+
+            print("Opcion no valida. Intente nuevamente.")
+
+
+if __name__ == "__main__":
+    main()

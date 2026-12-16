@@ -33,3 +33,68 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+
+
+"""
+Funciones para cargar y preparar los datos de energia electrica.
+"""
+
+import pandas as pd
+from pathlib import Path
+
+
+# Ubicacion del archivo CSV en la carpeta principal.
+RUTA = Path(__file__).resolve().parent.parent / "generacion_electrica_cr.csv"
+
+
+def cargar_datos(ruta):
+    """
+    Carga el archivo CSV y devuelve sus datos.
+    Si no encuentra el archivo, muestra un mensaje.
+    """
+    try:
+        datos = pd.read_csv(ruta)
+        return datos
+
+    except FileNotFoundError:
+        print("No se encontro el archivo generacion_electrica_cr.csv.")
+        return None
+
+
+def agregar_total(datos):
+    """
+    Agrega una columna con la suma de los tres periodos de energia.
+    No modifica la tabla original.
+    """
+    nueva_tabla = datos.copy()
+
+    nueva_tabla["Energia_Total"] = (
+        nueva_tabla["Energia_Punta"]
+        + nueva_tabla["Energia_Valle"]
+        + nueva_tabla["Energia_Noche"]
+    )
+
+    return nueva_tabla
+
+
+def preparar_datos():
+    """
+    Carga los datos y agrega la columna Energia_Total.
+    """
+    datos = cargar_datos(RUTA)
+
+    if datos is None:
+        return None
+
+    datos_preparados = agregar_total(datos)
+
+    return datos_preparados
+
+
+if __name__ == "__main__":
+
+    # Se cargan y muestran las primeras filas.
+    tabla = preparar_datos()
+
+    if tabla is not None:
+        print(tabla.head())

@@ -35,3 +35,83 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+
+
+"""
+Funciones para crear graficos de generacion electrica.
+"""
+
+import matplotlib.pyplot as plt
+import datos
+from fundamentos import a_gwh
+
+
+def graficar_por_anio(datos, archivo):
+    """
+    Crea un grafico de linea con la energia total de cada año.
+    """
+    # Se agrupan los datos por año y se suma la energia.
+    totales = datos.groupby("Año")["Energia_Total"].sum()
+
+    # Se preparan los años y la energia en GWh.
+    anios = totales.index
+    energia = totales.values / 1000000
+
+    # Se crea el grafico de linea.
+    figura, eje = plt.subplots()
+
+    eje.plot(anios, energia, marker="o")
+
+    eje.set_title("Generacion total de energia por año")
+    eje.set_xlabel("Año")
+    eje.set_ylabel("Energia generada (GWh)")
+
+    # Se ajusta el diseño y se guarda la imagen.
+    figura.tight_layout()
+    figura.savefig(archivo)
+
+    return eje
+
+
+def graficar_por_fuente(datos, archivo):
+    """
+    Crea un grafico de barras con la energia total por fuente.
+    """
+    # Se agrupan los datos por fuente y se suman las energias.
+    totales = datos.groupby("Fuente")["Energia_Total"].sum()
+
+    # Se ordenan las fuentes de mayor a menor.
+    totales = totales.sort_values(ascending=False)
+
+    # Se convierten los valores a GWh.
+    energia = totales.values / 1000000
+    fuentes = totales.index
+
+    # Se crea el grafico de barras.
+    figura, eje = plt.subplots()
+
+    eje.bar(fuentes, energia)
+
+    eje.set_title("Generacion total de energia por fuente")
+    eje.set_ylabel("Energia generada (GWh)")
+
+    # Se ajusta el diseño y se guarda la imagen.
+    figura.tight_layout()
+    figura.savefig(archivo)
+
+    return eje
+
+
+if __name__ == "__main__":
+
+    # Se cargan los datos.
+    tabla = datos.preparar_datos()
+
+    if tabla is not None:
+
+        # Se crean y guardan los dos graficos.
+        graficar_por_anio(tabla, "grafico_anios.png")
+        graficar_por_fuente(tabla, "grafico_fuentes.png")
+
+        # Se abren las ventanas con los graficos.
+        plt.show()
